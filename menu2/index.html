@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Cafe de Tree Menu">
+<title>Cafe de Tree Menu</title><meta name="robots" content="noindex,nofollow">
+<style>
+html,body{margin:0;height:100%;background:#130f0c;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#vp{position:fixed;inset:0;overflow:hidden}
+#track{position:absolute;top:0;left:0;height:100%;display:flex;will-change:transform;transform:translate3d(0,0,0)}
+.pg{flex:0 0 auto;height:100%;display:flex;align-items:center;justify-content:center;background:#130f0c}
+.pg img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;pointer-events:none;-webkit-user-drag:none}
+#num{position:fixed;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));color:rgba(233,201,138,.55);font:13px system-ui,sans-serif;pointer-events:none}
+#hint{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);color:#e9c98a;font:15px/1 system-ui,sans-serif;background:rgba(0,0,0,.55);padding:9px 16px;border-radius:20px;transition:opacity .6s;pointer-events:none}
+</style></head><body>
+<div id="vp"><div id="track"></div></div><div id="hint">ปัดหรือแตะขอบจอเพื่อเปลี่ยนหน้า · Swipe or tap</div><div id="num"></div>
+<script>
+(function(){
+var V='20261212c';
+function list(d,n){var a=[];for(var i=1;i<=n;i++)a.push('../menu/'+d+'/'+(i<10?'0':'')+i+'.jpg?v='+V);return a}
+var P=list('p',34),L=list('l',28);
+function p2l(p){return p<20?p:(p<32?20+Math.floor((p-20)/2):p-6)}
+function l2p(l){return l<20?l:(l<26?20+(l-20)*2:l+6)}
+var track=document.getElementById('track'),num=document.getElementById('num'),hint=document.getElementById('hint');
+var mode=null,idx=0,W=0,pages=[],cache={};
+[P,L].forEach(function(a){a.forEach(function(s){var i=new Image();i.decoding='async';i.src=s;cache[s]=i})});
+function isLand(){return innerWidth>innerHeight}
+function build(){
+  var m=isLand()?'l':'p';
+  if(mode&&mode!==m)idx=(m==='l')?p2l(idx):l2p(idx);
+  mode=m;pages=(m==='l')?L:P;if(idx>pages.length-1)idx=pages.length-1;
+  W=innerWidth;track.innerHTML='';track.style.width=(W*pages.length)+'px';
+  pages.forEach(function(s){var d=document.createElement('div');d.className='pg';d.style.width=W+'px';var im=document.createElement('img');im.src=s;im.alt='';d.appendChild(im);track.appendChild(d)});
+  go(idx,false);
+}
+function go(i,anim){idx=Math.max(0,Math.min(pages.length-1,i));
+  track.style.transition=anim?'transform .32s cubic-bezier(.22,.61,.36,1)':'none';
+  track.style.transform='translate3d('+(-idx*W)+'px,0,0)';num.textContent=(idx+1)+' / '+pages.length}
+var sx=null,sy=null,st=0,dx=0,dir=null;
+function pt(e){return e.changedTouches?e.changedTouches[0]:e}
+var lastTouch=0;
+function down(e){if(e.type==='mousedown'&&Date.now()-lastTouch<800)return;if(e.type==='touchstart')lastTouch=Date.now();var q=pt(e);sx=q.clientX;sy=q.clientY;st=Date.now();dx=0;dir=null;track.style.transition='none'}
+function move(e){if(sx===null)return;var q=pt(e),x=q.clientX-sx,y=q.clientY-sy;
+  if(!dir&&(Math.abs(x)>8||Math.abs(y)>8))dir=Math.abs(x)>=Math.abs(y)?'h':'v';
+  if(dir==='h'){dx=x;if((idx===0&&dx>0)||(idx===pages.length-1&&dx<0))dx=dx/3;track.style.transform='translate3d('+(-idx*W+dx)+'px,0,0)'}
+  if(e.cancelable)e.preventDefault()}
+function up(e){if(e.type==='mouseup'&&Date.now()-lastTouch<800)return;if(e.type==='touchend')lastTouch=Date.now();if(sx===null)return;var q=pt(e),x=q.clientX-sx,y=q.clientY-sy,t=Date.now()-st;sx=null;hint.style.opacity=0;
+  if(dir==='h'){ if(x<-W*0.18||(x<-30&&t<300))go(idx+1,true);else if(x>W*0.18||(x>30&&t<300))go(idx-1,true);else go(idx,true);return}
+  if(dir==='v'){ if(y<-40)go(idx+1,true);else if(y>40)go(idx-1,true);else go(idx,true);return}
+  if(t<400){ if(q.clientX>innerWidth*0.55)go(idx+1,true);else if(q.clientX<innerWidth*0.45)go(idx-1,true)}}
+var vp=document.getElementById('vp');
+vp.addEventListener('touchstart',down,{passive:true});vp.addEventListener('touchmove',move,{passive:false});vp.addEventListener('touchend',up);vp.addEventListener('touchcancel',function(){sx=null;go(idx,true)});
+vp.addEventListener('mousedown',down);addEventListener('mousemove',function(e){if(sx!==null)move(e)});addEventListener('mouseup',up);
+document.addEventListener('gesturestart',function(e){e.preventDefault()});
+document.addEventListener('dblclick',function(e){e.preventDefault()});
+addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(idx+1,true);if(e.key==='ArrowLeft')go(idx-1,true)});
+var t=null,last='';
+function rs(){clearTimeout(t);t=setTimeout(function(){var k=innerWidth+'x'+innerHeight;if(k!==last){last=k;build()}},200)}
+addEventListener('resize',rs);addEventListener('orientationchange',rs);
+last=innerWidth+'x'+innerHeight;build();
+setTimeout(function(){hint.style.opacity=0},4000);
+window.__menu={go:function(i){go(i,false)},state:function(){return {mode:mode,idx:idx,n:pages.length,num:num.textContent}}};
+})();
+</script></body></html>
