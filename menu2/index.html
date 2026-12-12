@@ -16,11 +16,11 @@ html,body{margin:0;height:100%;background:#130f0c;overflow:hidden;overscroll-beh
 <div id="vp"><div id="track"></div></div><div id="hint">ปัดหรือแตะขอบจอเพื่อเปลี่ยนหน้า · Swipe or tap</div><div id="num"></div>
 <script>
 (function(){
-var V='20261212c';
+var V='20261212d';
 function list(d,n){var a=[];for(var i=1;i<=n;i++)a.push('../menu/'+d+'/'+(i<10?'0':'')+i+'.jpg?v='+V);return a}
-var P=list('p',34),L=list('l',28);
-function p2l(p){return p<20?p:(p<32?20+Math.floor((p-20)/2):p-6)}
-function l2p(l){return l<20?l:(l<26?20+(l-20)*2:l+6)}
+var P=list('p',35),L=list('l',29);
+function p2l(p){return p<21?p:(p<33?21+Math.floor((p-21)/2):p-6)}
+function l2p(l){return l<21?l:(l<27?21+(l-21)*2:l+6)}
 var track=document.getElementById('track'),num=document.getElementById('num'),hint=document.getElementById('hint');
 var mode=null,idx=0,W=0,pages=[],cache={};
 [P,L].forEach(function(a){a.forEach(function(s){var i=new Image();i.decoding='async';i.src=s;cache[s]=i})});
