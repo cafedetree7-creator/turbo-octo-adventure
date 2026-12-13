@@ -19,10 +19,10 @@ html,body{margin:0;height:100%;background:#130f0c;overflow:hidden;touch-action:n
 </script>
 <script>
 {
-const BASE='',VER='20261213d';
+const BASE='',VER='20261213e';
 const R=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
-const PO=[1,2,'dining',...R(3,14),'dessert',...R(15,19),'beer',20,'cw',...R(21,35)];
-const LO=[1,2,'dining',...R(3,14),'dessert',...R(15,19),'beer',20,'cw',...R(21,29)];
+const PO=[1,2,'dining',...R(3,14),'dessert',...R(15,19),'beer','beerpromo',20,'cw',...R(21,35)];
+const LO=[1,2,'dining',...R(3,14),'dessert',...R(15,19),'beer','beerpromo',20,'cw',...R(21,29)];
 const op2l=p=>p<21?p:(p<33?21+Math.floor((p-21)/2):p-6);
 const ol2p=l=>l<21?l:(l<27?21+(l-21)*2:l+6);
 const fn=(d,t)=>BASE+d+'/'+(typeof t==='string'?'d_'+t:String(t).padStart(2,'0'))+'.jpg?v='+VER;
