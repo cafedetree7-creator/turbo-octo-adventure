@@ -19,10 +19,16 @@ html,body{margin:0;height:100%;background:#130f0c;overflow:hidden;touch-action:n
 </script>
 <script>
 {
-const P=Array.from({length:35},(_,i)=>'p/'+String(i+1).padStart(2,'0')+'.jpg?v=20261213c');
-const L=Array.from({length:29},(_,i)=>'l/'+String(i+1).padStart(2,'0')+'.jpg?v=20261213c');
-const p2l=p=>p<21?p:(p<33?21+Math.floor((p-21)/2):p-6);
-const l2p=l=>l<21?l:(l<27?21+(l-21)*2:l+6);
+const BASE='',VER='20261213d';
+const R=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const PO=[1,2,'dining',...R(3,14),'dessert',...R(15,19),'beer',20,'cw',...R(21,35)];
+const LO=[1,2,'dining',...R(3,14),'dessert',...R(15,19),'beer',20,'cw',...R(21,29)];
+const op2l=p=>p<21?p:(p<33?21+Math.floor((p-21)/2):p-6);
+const ol2p=l=>l<21?l:(l<27?21+(l-21)*2:l+6);
+const fn=(d,t)=>BASE+d+'/'+(typeof t==='string'?'d_'+t:String(t).padStart(2,'0'))+'.jpg?v='+VER;
+const P=PO.map(t=>fn('p',t)),L=LO.map(t=>fn('l',t));
+const p2l=i=>{const t=PO[i];return typeof t==='string'?LO.indexOf(t):Math.max(0,LO.indexOf(op2l(t-1)+1))};
+const l2p=i=>{const t=LO[i];return typeof t==='string'?PO.indexOf(t):Math.max(0,PO.indexOf(ol2p(t-1)+1))};
 const stage=document.getElementById('stage'),num=document.getElementById('num'),hint=document.getElementById('hint');
 let pf=null,mode=null,idx=0;
 const isLand=()=>innerWidth>innerHeight;
