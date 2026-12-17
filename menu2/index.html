@@ -16,10 +16,10 @@ html,body{margin:0;height:100%;background:#130f0c;overflow:hidden;overscroll-beh
 <div id="vp"><div id="track"></div></div><div id="hint">ปัดหรือแตะขอบจอเพื่อเปลี่ยนหน้า · Swipe or tap</div><div id="num"></div>
 <script>
 (function(){
-var BASE='../menu/',VER='20261217a';
+var BASE='../menu/',VER='20261217c';
 const R=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
-const PO=[1,'private',2,'dining',...R(3,14),'dessert',...R(15,19),'beer','beerpromo',20,'cw',...R(21,35)];
-const LO=[1,'private',2,'dining',...R(3,14),'dessert',...R(15,19),'beer','beerpromo',20,'cw',...R(21,29)];
+const PO=[1,'private',2,'dining',...R(3,14),'dessert',...R(15,19),'beer','beerpromo','tower',20,'cw',...R(21,35)];
+const LO=[1,'private',2,'dining',...R(3,14),'dessert',...R(15,19),'beer','beerpromo','tower',20,'cw',...R(21,29)];
 const op2l=p=>p<21?p:(p<33?21+Math.floor((p-21)/2):p-6);
 const ol2p=l=>l<21?l:(l<27?21+(l-21)*2:l+6);
 const fn=(d,t)=>BASE+d+'/'+(typeof t==='string'?'d_'+t:String(t).padStart(2,'0'))+'.jpg?v='+VER;
@@ -66,4 +66,4 @@ last=innerWidth+'x'+innerHeight;build();
 setTimeout(function(){hint.style.opacity=0},4000);
 window.__menu={go:function(i){go(i,false)},state:function(){return {mode:mode,idx:idx,n:pages.length,num:num.textContent}}};
 })();
-</script><script src="../menu/update.js?v=20261217a" data-ver="20261217a"></script></body></html>
+</script><script src="../menu/update.js?v=20261217c" data-ver="20261217c"></script></body></html>
