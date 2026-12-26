@@ -75,8 +75,8 @@ function Capuchin(svg,qr){
 /* Service charge line on every page + a short cartoon greeting when the menu opens.
    Undo: remove the <script src=".../greet.js"> tag from menu/index.html and menu2/index.html. */
 (function(){
-  var TH='ราคายังไม่รวมค่าบริการ 6% · ขวัญกำลังใจให้น้องๆ ที่ตั้งใจทำงานและรักงานบริการ ขอบคุณจากใจครับ',
-      EN='Prices exclude a 6% service charge, which helps us support a team that loves to serve. Thank you.';
+  var TH='ราคายังไม่รวมค่าบริการ 6% และ VAT 7% · ค่าบริการคือขวัญกำลังใจให้น้องๆ ที่ตั้งใจทำงาน ขอบคุณจากใจครับ',
+      EN='Prices exclude 6% service charge and 7% VAT. Your service charge helps us support our team. Thank you.';
   var base=document.currentScript.src.replace(/greet\.js.*$/,'');
   var css='@font-face{font-family:GT;src:url('+base+'fonts/noto-serif-thai-thai-500-normal.woff2);font-weight:500}'
   +'@font-face{font-family:GT;src:url('+base+'fonts/noto-serif-thai-thai-600-normal.woff2);font-weight:600}'
