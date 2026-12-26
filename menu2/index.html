@@ -12,11 +12,11 @@ html,body{margin:0;height:100%;background:#130f0c;overflow:hidden;overscroll-beh
 .pg img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;pointer-events:none;-webkit-user-drag:none}
 #num{position:fixed;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));color:rgba(233,201,138,.55);font:13px system-ui,sans-serif;pointer-events:none}
 #hint{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);color:#e9c98a;font:15px/1 system-ui,sans-serif;background:rgba(0,0,0,.55);padding:9px 16px;border-radius:20px;transition:opacity .6s;pointer-events:none}
-</style><script src="../menu/greet.js?v=20261226b"></script></head><body>
+</style><script src="../menu/greet.js?v=20261226c"></script></head><body>
 <div id="vp"><div id="track"></div></div><div id="hint">ปัดหรือแตะขอบจอเพื่อเปลี่ยนหน้า · Swipe or tap</div><div id="num"></div>
 <script>
 (function(){
-var BASE='../menu/',VER='20261226b';
+var BASE='../menu/',VER='20261226c';
 const R=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 const PO=[1,'private',2,'dining',...R(3,14),'dessert',...R(15,19),'beer','beerpromo','tower',20,'cw',...R(21,35)];
 const LO=[1,'private',2,'dining',...R(3,14),'dessert',...R(15,19),'beer','beerpromo','tower',20,'cw',...R(21,29)];
@@ -66,4 +66,4 @@ last=innerWidth+'x'+innerHeight;build();
 setTimeout(function(){hint.style.opacity=0},4000);
 window.__menu={go:function(i){go(i,false)},state:function(){return {mode:mode,idx:idx,n:pages.length,num:num.textContent}}};
 })();
-</script><script src="../menu/update.js?v=20261226b" data-ver="20261226b"></script></body></html>
+</script><script src="../menu/update.js?v=20261226c" data-ver="20261226c"></script></body></html>
